@@ -90,7 +90,7 @@ function countItems(items) {
  * @returns {number} the cost of purchasing every single item
  */
 function getTotalCost(items) {
-  // TODO
+  return items.reduce((total, item) => total + item.price * item.quantity, 0);
 }
 
 /**
@@ -98,5 +98,8 @@ function getTotalCost(items) {
  * @returns {Item} the item with the highest price
  */
 function getMostExpensiveItem(items) {
-  // TODO
+  return items.reduce(
+    (maxItem, item) => (item.price > maxItem.price ? item : maxItem),
+    items[0],
+  );
 }
